@@ -66,8 +66,8 @@ document.addEventListener('click',function(ev){
     case 'weeknext':turn(1,function(){state.week=addDays(state.week,7)});break;
     case 'weekthis':{var tw=homeWeek();if(+tw!==+state.week)turn(tw>state.week?1:-1,function(){state.week=tw});break}
     case 'del':
-      if(!state.confirmDel){state.confirmDel=true;el.textContent='Tap again to delete'}
-      else{state.confirmDel=false;state.sheet=null;remove(id).catch(writeFail);renderBoard();renderSheet();toast('Order deleted')}
+      if(!state.confirmDel){state.confirmDel=true;el.textContent='Tap again to cancel it'}
+      else{state.confirmDel=false;state.sheet=null;remove(id).catch(writeFail);renderBoard();renderSheet();toast('Order cancelled')}
       break;
     case 'copytext':{
       var o=orders.find(function(x){return x.id===id});if(!o)break;

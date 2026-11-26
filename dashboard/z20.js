@@ -156,7 +156,7 @@ function todayHtml(){
   h+='</div><div>';
 
   h+='<div class="panel" id="td-confirm"><h3>Waiting for you <small>'+pendingAll.length+'</small></h3>'
-   +(pendingAll.length?pendingAll.slice(0,5).map(function(o){var dd=fromKey(o.date);return '<div class="li"><div><b>'+esc(o.name)+'</b><small>'+(o.date===tk?'Today':dd.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+', '+fmtT(o.time)+' &middot; '+esc(labelItems(o))+'</small></div><button class="btn" data-act="confirm" data-id="'+o.id+'">Confirm</button></div>'}).join('')
+   +(pendingAll.length?pendingAll.slice(0,5).map(function(o){var dd=fromKey(o.date);return '<div class="li"><div><b>'+esc(o.name)+'</b><small>'+(o.date===todayK?'Today':o.date===key(addDays(S.d,1))?'Tomorrow':dd.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+', '+fmtT(o.time)+' &middot; '+esc(labelItems(o))+'</small></div><button class="btn" data-act="confirm" data-id="'+o.id+'">Confirm</button></div>'}).join('')
      +(pendingAll.length>5?'<div class="foot">'+(pendingAll.length-5)+' more on the <button class="link" data-act="tab" data-t="week">Week board</button></div>':'')
     :'<p class="empty">Nothing to confirm. New online orders show up here.</p>')+'</div>';
 

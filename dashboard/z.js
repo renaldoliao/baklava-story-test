@@ -96,10 +96,10 @@ document.addEventListener('click',function(ev){
 },true);
 
 /* Owner and staff. The server decides the role and never sends prices to staff. This only tidies the screen:
-   staff see the Week board, orders and bake lists, without History, Products, Week numbers or exports. */
+   staff see Today, the Week board, Counter and the Layer Card, without History, Products, Week numbers or exports (v2.4 QC: staff used to see Week only). */
 (function(){
   var st=document.createElement('style');
-  st.textContent='body.staff .tabs,body.staff [data-act="numbers"],body.staff [data-act="export"]{display:none!important}';
+  st.textContent='body.staff .tabs button[data-t="history"],body.staff .tabs button[data-t="products"],body.staff .tabs button[data-t="partners"],body.staff [data-act="numbers"],body.staff [data-act="export"]{display:none!important}';
   document.head.appendChild(st);
 })();
 function cachedRole(){try{var v=localStorage.getItem('bs-role')||'',p=v.split('|');return p[0]&&p[0]===sessionCode()?p[1]:''}catch(e){return ''}}
@@ -110,10 +110,11 @@ function setRole(role,session){
 function applyRole(role){
   var staff=role==='staff',was=document.body.classList.contains('staff');
   document.body.classList.toggle('staff',staff);
-  if(staff&&state.tab!=='week'){state.tab='week';state.sheet=null;renderSheet();renderBoard();if(typeof setTabsUI==='function')setTabsUI()}
+  if(staff&&['today','week','counter','layers'].indexOf(state.tab)<0){state.tab='today';state.sheet=null;renderSheet();renderBoard();if(typeof setTabsUI==='function')setTabsUI()}
   else if(staff!==was&&state.sheet)renderSheet();
 }
 applyRole(cachedRole());
+var _switchTabRole=switchTab;switchTab=function(t){if(document.body.classList.contains('staff')&&['today','week','counter','layers'].indexOf(t)<0)t='today';return _switchTabRole.call(this,t)};
 (function(){
   var f=window.fetch;
   window.fetch=function(u){

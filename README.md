@@ -16,6 +16,20 @@ When a change is tested and approved here, it gets copied to the live system by 
 
 ## What changed in v2 (latest first)
 
+### v2.4.1, Nov 27, 2026: quality check fixes (dashboard only, no Apps Script change)
+
+Full QC run: the real Code.gs was run against a stand-in Sheet with the sample shop (86 rule checks), every screen was opened on iPad landscape, iPad upright and phone, as owner and staff, at 8:30 am, 11:40 am, 5:55 pm, 7 pm and Sunday, with the iPad set to San Francisco and to Jakarta time, and every button was clicked through (26 checks). The customer order page was checked on phone and laptop (22 checks).
+
+| What was wrong | Before | After |
+| --- | --- | --- |
+| Staff logins | Staff saw the Week board only, with no tabs, so they could not reach Today, Counter or the Layer Card | Staff see Today, Week, Counter and Layer Card. History, Products, Week numbers and exports stay owner only |
+| "Waiting for you" after closing | In Next up mode, Saturday's orders were labelled "Today" | They say "Tomorrow" (or the date), and "Today" only means today |
+| Cancel an order | First tap said "Tap again to delete" and the message said "Order deleted", but the order is kept as cancelled | "Tap again to cancel it" and "Order cancelled" |
+| Today on iPad held upright | 5 boxes in 3 columns left an empty black square | The last box fills the row |
+| History big numbers | $14,600.50 ran into $74.49 on iPad upright and phones | More room per number, smaller on phones |
+
+Files: z.js, z20.js, j5.js, new z21.js (loaded just before j5.js).
+
 ### v2.4, Nov 21, 2026: Today screen, sample shop, polish
 - **New "Today" tab, the screen the dashboard opens on.** Five numbers on top (pickups
   left and late, online orders to confirm, trays still to hand out, counter so far,
@@ -225,7 +239,7 @@ Both sites are static, with no build step. On Vercel (Aldo's personal account,
 
 The dashboard is layered on purpose. `index.html` loads `s.css` and `x.css`, then
 `config.js`, then `j1.js` to `j4.js`, then the patch files `x.js`, `y.js`, `z.js`,
-`z2.js` to `z20.js`, and `j5.js` last. Later files override earlier code. The
+`z2.js` to `z21.js`, and `j5.js` last. Later files override earlier code. The
 comment at the top of each file says what it changes. Do not reorder the script
 tags. For a new change, add a new z file (next is `z21.js`) and load it before
 `j5.js`, or edit the file that already owns that feature.
